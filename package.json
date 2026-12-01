@@ -153,6 +153,18 @@
     },
     "@strapi/cloud-cli": {
       "minimatch": "^11.0.7"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    },
+    "@microsoft/api-extractor": {
+      "minimatch": "^11.0.8"
+    },
+    "@vue/language-core": {
+      "minimatch": "^11.0.8"
+    },
+    "@strapi/data-transfer": {
+      "ws": "^8.23.0"
     }
   }
 }
