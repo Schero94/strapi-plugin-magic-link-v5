@@ -1,4 +1,10 @@
-## [Unreleased]
+## [7.1.8](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.7...v7.1.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** raise runtime dependency floors and ship the 2026-12-01 security fixes ([#56](https://github.com/Schero94/strapi-plugin-magic-link-v5/issues/56)) ([4b09d04](https://github.com/Schero94/strapi-plugin-magic-link-v5/commit/4b09d04ce95ec79e5cfe0ed422a57d6bc7e97da5))
+
 
 Release type: patch (`fix(deps)`).
 
