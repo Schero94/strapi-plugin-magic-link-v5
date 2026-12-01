@@ -1,8 +1,23 @@
 ## [Unreleased]
 
+Release type: patch (`fix(deps)`).
+
+### Changed
+
+* Raised the floor of the runtime dependency `rate-limiter-flexible` ^11.3.0 → ^11.5.0, the version CI tests. `otplib`, `qrcode` and `zod` already were at the tested versions; `@strapi/utils` stays at ^5.50.0, the `@strapi/strapi` peer floor, because it has to resolve to the host's copy. `peerDependencies` unchanged.
+
 ### Security
 
-* Lockfile and development tooling only. The published package (`dist`, `dependencies`, `peerDependencies`) does not change, so this needs no release.
+* **Ships with this release.** No runtime dependency of Magic Link had an advisory. This release publishes the notes below and the raised `rate-limiter-flexible` floor.
+* **Reaches your Strapi app only through its own lockfile.** These packages come from Strapi itself, not from a range this plugin sets, so a new plugin version cannot move them:
+  * `cross-spawn` ≥ 7.1.0 (critical, Windows only): `@strapi/utils` → `execa@5.1.1` → `cross-spawn ^7.0.3` already allows the fix. Run `npm update cross-spawn` in the app.
+  * `ws` ≥ 8.23.0 in the Strapi transfer CLI: `@strapi/data-transfer` (a dependency of `@strapi/strapi`) pins `ws` 8.21.2 exactly, up to 5.64.0, so `npm update ws` does not reach it. The app can add the same scoped override as this repository, `"overrides": { "@strapi/data-transfer": { "ws": "^8.23.0" } }`, to its own `package.json` until Strapi raises the pin.
+  * `glob` and `minimatch` pinned by `@strapi/core`, `@strapi/admin` and `@strapi/cloud-cli`: the same applies. The scoped `overrides` below can be copied into the app's `package.json`.
+  npm reads `overrides` only in the root project, so the overrides in this repository fix its own development tree and never reach an app that installs the plugin.
+* **Development and CI only** (no effect on an install): `terser` (build tooling), the `minimatch` copies in the build tooling of `@strapi/sdk-plugin`, and the `npm` CLI bundled in semantic-release.
+
+Details per advisory:
+
 * `cross-spawn` 7.0.6 → 7.1.2 by lockfile refresh ([GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m), critical: command injection on Windows when spawning batch files; fixed in 7.1.0). Paths: `@strapi/utils` → `execa@5.1.1` → `cross-spawn`, plus eslint, semantic-release and `@strapi/sdk-plugin` (development only). The plugin does not pin `cross-spawn`: `execa`'s range `^7.0.3` already allows 7.1.x, so a Strapi app picks up the fix from its own lockfile with `npm update cross-spawn`.
 * `glob` 13.0.6 → 14.0.7 ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c), moderate: `ignore` patterns lack the `braceExpandMax` limit; affected 13.0.5 to 14.0.5, fixed only in 14.0.6, with no fixed 13.x). Two scoped `overrides` in `package.json`, both for the development Strapi used by build and tests:
   * `"@strapi/core": { "glob": "^14.0.7" }`: `@strapi/core` 5.63.0 pins `glob` 13.0.6 exactly, and the newest release (5.64.0) still pins 13.0.7. `@strapi/core` only calls `glob(pattern, { cwd })` in its file loader, with the patterns `*/*.*(js|json)`, `**/content-types/**/schema.json` and `**/strapi-server.js`; glob 13.0.6 and 14.0.7 return the same files for them. Remove the override once `@strapi/core` depends on glob 14.0.6 or newer.
