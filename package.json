@@ -150,6 +150,9 @@
     },
     "@strapi/admin": {
       "rimraf": "^6.1.4"
+    },
+    "@strapi/cloud-cli": {
+      "minimatch": "^11.0.7"
     }
   }
 }
