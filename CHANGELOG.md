@@ -1,4 +1,10 @@
-## [Unreleased]
+## [7.1.9](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.8...v7.1.9) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** patch dompurify, tar and minimatch advisories (2026-12-07) ([#59](https://github.com/Schero94/strapi-plugin-magic-link-v5/issues/59)) ([45b7b6d](https://github.com/Schero94/strapi-plugin-magic-link-v5/commit/45b7b6de6f6aeb3afc36ed5f80073654d1bfb4a2))
+
 
 ### Security (development dependencies only, no change to the published package)
 
