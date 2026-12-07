@@ -152,19 +152,24 @@
       "rimraf": "^6.1.4"
     },
     "@strapi/cloud-cli": {
-      "minimatch": "^11.0.7"
+      "minimatch": "^11.0.10",
+      "tar": "^7.5.24"
     },
     "nodemon": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10"
     },
     "@microsoft/api-extractor": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10"
     },
     "@vue/language-core": {
-      "minimatch": "^11.0.8"
+      "minimatch": "^11.0.10"
     },
     "@strapi/data-transfer": {
-      "ws": "^8.23.0"
+      "ws": "^8.23.0",
+      "tar": "^7.5.24"
+    },
+    "@strapi/content-manager": {
+      "dompurify": "^3.5.0"
     }
   }
 }
