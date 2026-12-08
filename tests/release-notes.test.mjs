@@ -118,14 +118,14 @@ test('a missing Action says nothing is required, unless the release breaks or mi
   const { notes } = plugin.composeRelease({ commitNotes: GENERATED, unreleased: summaryOnly });
   assert.match(notes, /## Do I need to do anything\?\n\nNothing is required\.\n/);
 
-  const migrate = new RegExp(`\\n\\n${plugin.MIGRATION_ACTION.replace(/\./g, '\\.')}\\n`);
+  const migrate = `\n\n${plugin.MIGRATION_ACTION}\n`;
   for (const [unreleased, releaseType] of [
     [`${summaryOnly}\n\n### Migration\n\n1. Send a boolean.`, 'major'],
     [`${summaryOnly}\n\n### Breaking changes\n\n* Removed a route.`, 'minor'],
     [summaryOnly, 'major'],
   ]) {
     const result = plugin.composeRelease({ commitNotes: GENERATED, unreleased, releaseType });
-    assert.match(result.notes, migrate);
+    assert.ok(result.notes.includes(migrate));
   }
 });
 
