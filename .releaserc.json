@@ -2,9 +2,8 @@
   "branches": ["main"],
   "plugins": [
     "@semantic-release/commit-analyzer",
-    "@semantic-release/release-notes-generator",
-    "./scripts/release-unreleased.mjs",
     "@semantic-release/changelog",
+    "./scripts/release-unreleased.mjs",
     "@semantic-release/npm",
     [
       "@semantic-release/github",
