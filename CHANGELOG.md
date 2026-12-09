@@ -1,14 +1,18 @@
-## [Unreleased]
+## [7.1.10](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.9...v7.1.10) (2026-12-09)
 
-Release type: patch (`fix(deps)`). No breaking change.
-
-### Summary
+### What's in this release
 
 Magic Link now asks for `rate-limiter-flexible` 11.7.1 or newer and is tested against Strapi 5.66.0 with Design System 2.5.0.
 
-### Action
+### Do I need to do anything?
 
 Nothing to do. `npm update strapi-plugin-magic-link-v5` installs the newer `rate-limiter-flexible` with it.
+
+### Bug Fixes
+
+* **deps:** raise rate-limiter-flexible to 11.7.1 and test on Strapi 5.66 ([#61](https://github.com/Schero94/strapi-plugin-magic-link-v5/issues/61)) ([2d915ff](https://github.com/Schero94/strapi-plugin-magic-link-v5/commit/2d915ffd79ad4340e992cb5d8f93600c35bd93c3))
+
+Release type: patch (`fix(deps)`). No breaking change.
 
 ### Changed
 
