@@ -1,3 +1,26 @@
+## [Unreleased]
+
+Release type: patch (`fix(deps)`). No breaking change.
+
+### Summary
+
+Magic Link now asks for `rate-limiter-flexible` 11.7.1 or newer and is tested against Strapi 5.66.0 with Design System 2.5.0.
+
+### Action
+
+Nothing to do. `npm update strapi-plugin-magic-link-v5` installs the newer `rate-limiter-flexible` with it.
+
+### Changed
+
+* Raised the floor of the runtime dependency `rate-limiter-flexible` ^11.5.0 → ^11.7.1, the version CI tests (11.6.2 keeps the limiter context out of expiry timers; 11.7 adds an Upstash limiter that Magic Link does not use). `otplib`, `qrcode` and `zod` already were at the newest versions; `@strapi/utils` stays at ^5.50.0, the `@strapi/strapi` peer floor. `peerDependencies` unchanged.
+* Development and CI now run on Strapi and Users & Permissions 5.66.0, which ship `@strapi/design-system`/`@strapi/icons` 2.5.0. Among the components, Design System 2.4 and 2.5 only change `Alert`: its close button now renders only with `onClose`. The read-only notice in Settings and the permission errors in IP bans, JWT sessions and OTP codes have no close action, so with DS 2.5 they no longer show a close button that did nothing. Nothing else in the admin changes.
+* Development tooling: `@types/react` 18.3.32, `eslint-config-prettier` 10.2.0, `globals` 17.15.0, `prettier` 3.10.2, `styled-components` 6.7.0.
+* README: the zod advisory note now says it applies to Strapi 5.61.0 to 5.63.0 only; Strapi 5.64.0 and newer pin zod 4.6.7.
+
+### Removed
+
+* Four overrides that Strapi 5.66.0 made redundant: `zod@4.4.3` (every `@strapi/*` package pins zod 4.6.7 since 5.64.0), `@strapi/content-manager` → `dompurify` (Strapi now pins 3.5.0), `@strapi/data-transfer` → `ws` (Strapi now pins 8.23.0) and `@microsoft/api-extractor` → `minimatch` (api-extractor 7.61.0 asks for `~11.0.9`, which resolves to the fixed 11.0.12). The `nodemailer`, `tar`, `glob`, `rimraf` and remaining `minimatch` overrides stay, because Strapi 5.66.0 still pins the affected versions.
+
 ## [7.1.9](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.8...v7.1.9) (2026-12-07)
 
 

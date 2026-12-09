@@ -45,7 +45,7 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: '@strapi/*'
         update-types: ['version-update:semver-major']
-      # Keep the Design System on the version the Strapi admin ships (2.2.x).
+      # Keep the Design System on the minor the Strapi admin ships (2.5.x in Strapi 5.66).
       - dependency-name: '@strapi/design-system'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
       - dependency-name: '@strapi/icons'
