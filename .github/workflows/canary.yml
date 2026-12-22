@@ -63,6 +63,8 @@ jobs:
           node-version: lts/*
           # No dependency cache: a weekly run on new versions should not reuse old installs.
           package-manager-cache: false
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Newest Strapi 5.x and Node.js versions
         id: detect
         env:
@@ -93,6 +95,8 @@ jobs:
           node-version: ${{ matrix.node }}
           # No dependency cache: a weekly run on new versions should not reuse old installs.
           package-manager-cache: false
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Install Strapi ${{ needs.detect.outputs.strapi }} (not saved)
@@ -136,6 +140,8 @@ jobs:
           node-version: ${{ matrix.node }}
           # No dependency cache: a weekly run on new versions should not reuse old installs.
           package-manager-cache: false
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Build the plugin
@@ -178,6 +184,8 @@ jobs:
           node-version: lts/*
           # No dependency cache: a weekly run on new versions should not reuse old installs.
           package-manager-cache: false
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Open, update or close the compat issue
         env:
           GITHUB_TOKEN: ${{ github.token }}
