@@ -44,6 +44,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Lint
@@ -103,6 +105,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install (no lifecycle scripts)
         working-directory: pr
         run: |
@@ -156,6 +160,8 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Gate self-test
         run: node --test trusted/.github/scripts/dependency-gate.test.mjs
       - name: Read the merge base
