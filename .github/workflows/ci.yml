@@ -31,6 +31,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Lint
@@ -78,6 +80,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Install React 19 (not saved)
@@ -117,6 +121,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Build the SQLite driver (native addon, skipped by --ignore-scripts)
@@ -151,6 +157,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 (the lockfile is written by npm 11)
+        run: npm install --global npm@11 --no-audit --no-fund
       - name: Install dependencies (no lifecycle scripts)
         run: npm ci --legacy-peer-deps --ignore-scripts
       - name: Build the plugin
