@@ -105,7 +105,7 @@ On screens 390 px wide the tables turn into cards.
 
 | Magic Link | Strapi                                    | Node.js  | Notes                                                                                                                                                    |
 | ---------- | ----------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 7.x        | 5.50.0 or newer (acceptance host: 5.66.0) | 22 to 26 | No registration key, no outbound calls of its own                                                                                                        |
+| 7.x        | 5.50.0 or newer (acceptance host: 5.67.0) | 22 to 26 | No registration key, no outbound calls of its own                                                                                                        |
 | 6.x        | 5.24.0 or newer                           | 22 to 26 | Security release; see [Upgrading from 5.x](https://github.com/Schero94/strapi-plugin-magic-link-v5/blob/main/docs/reference.md#upgrading-from-5x-to-600) |
 | 5.x        | 5.0.0 or newer                            | 18 to 22 | Releases come from `main` only; upgrade to 7.x                                                                                                           |
 
@@ -114,7 +114,7 @@ What the host needs:
 | Component           | Version                                                                                  |
 | ------------------- | ---------------------------------------------------------------------------------------- |
 | Strapi              | 5.50.0 or newer                                                                          |
-| Node.js             | 22 to 26 (the range Strapi 5.66 supports)                                                |
+| Node.js             | 22 to 26 (the range Strapi 5.67 supports)                                                |
 | Users & Permissions | Installed (default in Strapi 5)                                                          |
 | E-mail              | A configured Strapi e-mail provider, or Magic Mail                                       |
 | Environment         | `MAGIC_LINK_ENCRYPTION_KEY` and `MAGIC_LINK_OTP_PEPPER`, 32+ characters each (see below) |

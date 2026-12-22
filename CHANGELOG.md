@@ -1,3 +1,18 @@
+## [Unreleased]
+
+### Summary
+
+Tested on Strapi 5.67.0 with Design System 2.6.0. The published code does not change.
+
+### Action
+
+Nothing is required.
+
+### Changed
+
+* Development and CI run on Strapi 5.67.0 (`@strapi/strapi`, `@strapi/plugin-users-permissions`) and `@strapi/design-system`/`@strapi/icons` 2.6.0, the versions the Strapi 5.67 admin ships. Among the components, Design System 2.6 only changes the global focus outline, which now skips elements with `data-slot`; the plugin has none. Peer ranges are unchanged.
+* README and docs name Strapi 5.67.0 as the acceptance host.
+
 ## [7.1.10](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.9...v7.1.10) (2026-12-09)
 
 ### What's in this release
