@@ -1,12 +1,16 @@
-## [Unreleased]
+## [7.1.11](https://github.com/Schero94/strapi-plugin-magic-link-v5/compare/v7.1.10...v7.1.11) (2026-12-28)
 
-### Summary
+### What's in this release
 
 This release is tested on Strapi 5.68.0 with Design System 2.7.0. The plugin code is the same as in the previous release; it now requires `rate-limiter-flexible` 11.9.0 or newer.
 
-### Action
+### Do I need to do anything?
 
 Nothing is required for the plugin. Strapi 5.68.0 itself contains security fixes, so updating Strapi is recommended.
+
+### Bug Fixes
+
+* **compat:** support Strapi 5.68 and update dependencies ([#77](https://github.com/Schero94/strapi-plugin-magic-link-v5/issues/77)) ([7f03020](https://github.com/Schero94/strapi-plugin-magic-link-v5/commit/7f03020033f3fdadd7f4beaf2eff9edb3f133e40))
 
 ### Changed
 
